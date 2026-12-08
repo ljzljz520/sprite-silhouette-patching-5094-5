@@ -1,0 +1,125 @@
+{
+  "scene": "灯笼游行的影纹拼旗",
+  "collectedBy": "scripts/collect-reference.mjs（另行采集）",
+  "source": "samples/lantern-parade-opening.json",
+  "result": {
+    "scene": "灯笼游行的影纹拼旗",
+    "plan": {
+      "wind": "east",
+      "windName": "东风",
+      "stations": {
+        "emblemLeader": {
+          "qualifiers": [
+            1,
+            2,
+            3
+          ],
+          "quota": 2,
+          "met": true,
+          "score": 30,
+          "shadow": "虎 鹿 鹤 ·"
+        },
+        "codeLeader": {
+          "qualifiers": [
+            1,
+            3,
+            4
+          ],
+          "quota": 3,
+          "met": true,
+          "score": 30,
+          "shadow": "甲 × 丙 丁"
+        }
+      },
+      "gates": {
+        "朱雀门": {
+          "reached": true,
+          "teams": [
+            "虎旗",
+            "鹿旗",
+            "鹤旗"
+          ]
+        },
+        "玄武门": {
+          "reached": true,
+          "teams": [
+            "虎旗",
+            "鹤旗",
+            "鱼旗"
+          ]
+        }
+      },
+      "bothMet": true,
+      "missed": [],
+      "score": 65
+    },
+    "windChange": {
+      "from": "east",
+      "to": "west"
+    },
+    "recut": {
+      "flagId": 1,
+      "name": "虎旗",
+      "patchedBefore": true,
+      "patchedAfter": false,
+      "action": "剪去兽耳补片"
+    },
+    "final": {
+      "wind": "west",
+      "windName": "西风",
+      "stations": {
+        "emblemLeader": {
+          "qualifiers": [
+            2,
+            3
+          ],
+          "quota": 2,
+          "met": true,
+          "score": 20,
+          "shadow": "· 鹿 鹤 ·"
+        },
+        "codeLeader": {
+          "qualifiers": [
+            1,
+            2,
+            4
+          ],
+          "quota": 3,
+          "met": true,
+          "score": 30,
+          "shadow": "甲 乙 × 丁"
+        }
+      },
+      "gates": {
+        "朱雀门": {
+          "reached": true,
+          "teams": [
+            "鹿旗",
+            "鹤旗"
+          ]
+        },
+        "玄武门": {
+          "reached": true,
+          "teams": [
+            "虎旗",
+            "鹿旗",
+            "鱼旗"
+          ]
+        }
+      },
+      "bothMet": true,
+      "missed": [],
+      "score": 55
+    },
+    "log": [
+      "开场东风：队徽路线认出 3 面，暗号路线认出 3 面",
+      "风向改变：东风 → 西风，只够解下一面旗重新剪口",
+      "程序解下 1 号「虎旗」重新剪口：剪去兽耳补片",
+      "队徽领队站影纹：· 鹿 鹤 ·",
+      "暗号领队站影纹：甲 乙 × 丁",
+      "「朱雀门」集合成功：鹿旗、鹤旗",
+      "「玄武门」集合成功：虎旗、鹿旗、鱼旗",
+      "结算总分：55"
+    ]
+  }
+}

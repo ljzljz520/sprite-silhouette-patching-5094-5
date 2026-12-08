@@ -1,0 +1,12 @@
+{
+  "name": "paper-puppet-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "verify": "node scripts/verify.mjs",
+    "collect-reference": "node scripts/collect-reference.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

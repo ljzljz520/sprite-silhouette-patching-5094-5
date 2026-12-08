@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸偶动画编辑器 · 灯笼游行的影纹拼旗</title>
+<style>
+  :root { --ink: #4a2f1d; --paper: #f7ead0; --accent: #a63a2a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Songti SC", "Noto Serif CJK SC", serif; background: #2b2018; color: var(--ink); }
+  header { padding: 10px 18px; background: #3a2a1c; color: #f2dfb8; display: flex; gap: 14px; align-items: baseline; }
+  header h1 { font-size: 18px; margin: 0; }
+  header select { background: #57402a; color: #f2dfb8; border: 1px solid #7a5c3d; border-radius: 4px; padding: 2px 6px; }
+  main { display: flex; gap: 12px; padding: 12px; align-items: flex-start; }
+  #stage { flex: 0 0 auto; }
+  canvas { background: #241a12; border-radius: 8px; display: block; }
+  aside { flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px; min-width: 320px; }
+  .panel { background: var(--paper); border-radius: 8px; padding: 10px 12px; }
+  .panel h2 { margin: 0 0 8px; font-size: 15px; border-bottom: 1px dashed #b89a6d; padding-bottom: 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+  button { background: #7a4a2b; color: #ffe9c4; border: 0; border-radius: 5px; padding: 6px 10px; cursor: pointer; font-family: inherit; }
+  button:hover { background: #8f5a35; }
+  button.warn { background: var(--accent); }
+  label { font-size: 13px; display: inline-flex; gap: 4px; align-items: center; }
+  .hints { font-size: 13px; line-height: 1.7; background: #f1dfba; border-radius: 6px; padding: 6px 8px; margin-top: 6px; }
+  #log { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.8; max-height: 180px; overflow: auto; }
+  #log li::before { content: "· "; color: var(--accent); }
+  .score { font-size: 22px; font-weight: bold; color: var(--accent); }
+  .ok { color: #2f7a3d; font-weight: bold; }
+  .bad { color: var(--accent); font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { border: 1px solid #c9ab7d; padding: 3px 6px; text-align: left; }
+  footer { padding: 6px 18px; color: #8a7355; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>纸偶动画编辑器</h1>
+  <span>场景：</span>
+  <select id="sceneSelect"><option>灯笼游行的影纹拼旗</option></select>
+  <span id="windBadge"></span>
+</header>
+<main>
+  <section id="stage"><canvas id="canvas" width="960" height="560"></canvas></section>
+  <aside>
+    <div class="panel" id="patchPanel">
+      <h2>轮廓补片</h2>
+      <div id="patchInfo">点击画布选择一面旗。</div>
+      <div class="row">
+        <button id="btnPatch">补足半边兽耳</button>
+        <button id="btnUnpatch">剪去兽耳补片</button>
+        <label><input type="checkbox" id="chkHints" checked> 辅助提示</label>
+      </div>
+      <div class="hints" id="patchHints"></div>
+    </div>
+    <div class="panel">
+      <h2>游行操作</h2>
+      <div class="row">
+        <button id="btnWind" class="warn">风向改变</button>
+        <button id="btnSettle">举旗结算</button>
+        <button id="btnVerify">检验</button>
+      </div>
+      <div class="row">
+        <label><input type="radio" name="view" value="sheet" checked> 拼旗全景</label>
+        <label><input type="radio" name="view" value="emblem"> 队徽领队站</label>
+        <label><input type="radio" name="view" value="code"> 暗号领队站</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="chkFold" checked> 折叠预览</label>
+        <button id="btnPlay">暂停动画</button>
+      </div>
+      <div class="row">
+        <button id="btnReset">重置开场</button>
+        <button id="btnSave">保存样本</button>
+        <label style="cursor:pointer"><input type="file" id="fileLoad" accept=".json" hidden><button id="btnLoad" type="button">载入样本</button></label>
+      </div>
+    </div>
+    <div class="panel" id="resultPanel"><h2>结算</h2><div id="resultBody">尚未举旗结算。</div></div>
+    <div class="panel"><h2>日志</h2><ul id="log"></ul></div>
+  </aside>
+</main>
+<footer>若样本或参照无法载入，请用 npm run serve 打开本页。</footer>
+<script type="module" src="src/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "scene": "灯笼游行的影纹拼旗",
+  "sheet": "四面旗共用一张透光纸",
+  "wind": "east",
+  "gates": { "emblem": "朱雀门", "code": "玄武门" },
+  "quotas": { "emblem": 2, "code": 3 },
+  "scoring": { "perRecognition": 10, "missPenalty": 25, "bothMetBonus": 5 },
+  "flags": [
+    { "id": 1, "name": "虎旗", "animal": "虎", "code": "甲", "patched": true },
+    { "id": 2, "name": "鹿旗", "animal": "鹿", "code": "乙", "patched": true },
+    { "id": 3, "name": "鹤旗", "animal": "鹤", "code": "丙", "patched": true },
+    { "id": 4, "name": "鱼旗", "animal": "鱼", "code": "丁", "patched": false }
+  ]
+}
